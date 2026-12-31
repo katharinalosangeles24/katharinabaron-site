@@ -6,7 +6,14 @@
 <meta name="description" content="Katharina Baron, writer and director. Los Angeles and New York.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Katharina Baron, Writer &amp; Director">
-<meta property="og:image" content="https://www.katharinabaron.com/p/nikelogo.jpg">
+<meta property="og:image" content="https://www.katharinabaron.com/p/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Katharina Baron, Writer and Director">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.katharinabaron.com/">
+<meta property="og:description" content="Los Angeles and New York.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Archivo;src:url(f/ar.woff2);font-weight:100 900;font-stretch:62% 125%}
@@ -119,7 +126,7 @@ const CD=matchMedia('(max-width:760px)').matches?'m':'l',NF=['merc','swbw'],FULL
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,play=v=>{if(!still)v.play().catch(()=>{})};
 const fit=(e,h,cap)=>{e.style.fontSize='100px';e.style.fontSize=Math.min(h/(e.offsetHeight||1)*100,cap)+'px'};
 const rail=()=>parseFloat(getComputedStyle($('#home .foot')).left);
-const OP={momentum:50,cole:50,beauty:46,swbw:60,merc:50,choice:20,roses:39,summerlove:67,datenight:80,zodiac:58,proposal:58,valentine:47,izotti:78,schild:65,julisis:50,cohenfw:52,prefall:64,mason:68,mouroum:33,margiela:25,kolar:29,vwcar:55,latimer:32,peter:42,liecht:60,millana:45,loan:36,marilyn:78,musica:33},frame=(vs,l)=>{if(CD==='m')vs.forEach((v,i)=>{const o=OP[l[i][0]];if(o)v.style.objectPosition=o+'%'})};
+const OP={momentum:50,cole:66,beauty:46,swbw:60,merc:50,choice:20,roses:39,summerlove:67,datenight:80,zodiac:58,proposal:58,valentine:47,izotti:78,schild:65,julisis:50,cohenfw:52,prefall:64,mason:68,mouroum:33,margiela:25,kolar:29,vwcar:55,latimer:32,peter:42,liecht:60,millana:45,loan:36,marilyn:78,musica:33},frame=(vs,l)=>{if(CD==='m')vs.forEach((v,i)=>{const o=OP[l[i][0]];if(o)v.style.objectPosition=o+'%'})};
 const sizes=()=>{const H=innerHeight,m=innerWidth<=760;fit($('#name'),H-36,rail()*.92);const fdh=m?0:$('#fd').offsetHeight;fit($('#ft'),m?H*.5:Math.min(H*.8,H-72-fdh-70),m?54:Math.min(innerWidth*.1,150));const v=$('#view h2');if(v)fit(v,H*.7,m?46:130)};
 // films, one at a time
 const st=$('.stage');
@@ -144,7 +151,7 @@ const shut=()=>{V.hidden=true;V.innerHTML='';document.body.style.overflow='';if(
 $$('#strip button').forEach(b=>b.onclick=()=>show(S,+b.dataset.i));
 addEventListener('keydown',e=>{if(V.hidden)return;if(e.key==='Escape')shut();if(e.key==='ArrowRight')show(L,at+1);if(e.key==='ArrowLeft')show(L,at-1)});
 // reportage: titles scroll, the picture behind follows
-$('#rep .bg').insertAdjacentHTML('afterbegin',R.map(([k])=>`<video ${LK[k]||BG[k]?'':`src="${CD}/${k}.mp4"`} poster="p/${k}.jpg?v=5" muted loop playsinline preload="none"></video>`).join(''));
+$('#rep .bg').insertAdjacentHTML('afterbegin',R.map(([k])=>`<video ${LK[k]||BG[k]?'':`src="${CD}/${k}.mp4?v=6"`} poster="p/${k}.jpg?v=6" muted loop playsinline preload="none"></video>`).join(''));
 let ri=0;$('#rl').innerHTML=G.map(([t,w,l])=>{const m=l.length>1,b=l.map(([k,n])=>`<button data-i="${ri}" aria-label="Play ${t}, ${n}">${m?`<span class="i">${n}</span>`:`<span class="t h">${t}</span><span class="i">${n}</span>`}</button>`.replace(/data-i="\d+"/,`data-i="${ri++}"`)).join('');return m?`<div class="grp"><p class="gt"><span class="t h">${t}</span>${w?`<span class="i">${w}</span>`:''}</p>${b}</div>`:b}).join('');
 frame($$('#rep .bg video'),R);const rv=$$('#rep .bg video'),rb=$$('#rl button');let rc=-1,moved=0,rt=0;
 const rpick=i=>{if(i===rc)return;rc=i;rv.forEach((v,j)=>{v.classList.toggle('on',j===i);if(j===i)play(v);else v.pause()});if(rv[i+1])rv[i+1].preload='auto';$$('#rep .bgv').forEach(e=>e.remove());if(BG[R[i][0]]&&!still)rv[i].insertAdjacentHTML('afterend',`<iframe class="bgv" data-k="${R[i][0]}" tabindex="-1" aria-hidden="true" src="https://player.vimeo.com/video/${BG[R[i][0]]}?background=1&muted=1&dnt=1" allow="autoplay"></iframe>`);rb.forEach((b,j)=>b.classList.toggle('on',j===i));$$('#rl .grp').forEach(g=>g.classList.toggle('on',!!$('button.on',g)))};
