@@ -122,7 +122,7 @@ const rail=()=>parseFloat(getComputedStyle($('#home .foot')).left);
 const OP={beauty:46,swedit:60,choice:20,roses:39,summerlove:67,datenight:80,zodiac:58,proposal:58,valentine:47,izotti:78,schild:65,julisis:50,cohenfw:61,prefall:64,mason:68,mouroum:33,margiela:25,kolar:29,vwcar:55,latimer:32,peter:42,liecht:60,millana:45,loan:36,marilyn:78,musica:33},frame=(vs,l)=>{if(CD==='m')vs.forEach((v,i)=>{const o=OP[l[i][0]];if(o)v.style.objectPosition=o+'%'})};
 const sizes=()=>{const H=innerHeight,m=innerWidth<=760;fit($('#name'),H-36,rail()*.92);const fdh=m?0:$('#fd').offsetHeight;fit($('#ft'),m?H*.5:Math.min(H*.8,H-72-fdh-70),m?54:Math.min(innerWidth*.1,150));const v=$('#view h2');if(v)fit(v,H*.7,m?46:130)};
 // films, one at a time
-const st=$('.stage');$('#films').style.height=`${F.length*62+100}svh`;
+const st=$('.stage');$('#films').style.height=`${F.length*24+100}svh`;
 st.insertAdjacentHTML('afterbegin',F.map(([k])=>`<video ${BG[k]?'':`src="${CD}/${k}.mp4"`} poster="p/${k}.jpg" muted loop playsinline preload="none"></video>`).join(''));
 const CL=[...new Set(F.map(x=>x[1]))];$('#fl').innerHTML=CL.map(n=>`<button data-i="${F.findIndex(x=>x[1]===n)}">${n}</button>`).join('');
 frame($$('.stage>video'),F);const fv=$$('.stage>video'),fb=$$('#fl button');let cur=-1;
